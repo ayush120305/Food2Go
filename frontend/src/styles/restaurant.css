@@ -1,0 +1,138 @@
+/* Restaurant Details Page */
+.restaurant-header-banner {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  margin: 24px 0 36px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+.rest-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.rest-header-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.rest-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-color);
+}
+
+/* Menu Items Section */
+.menu-section {
+  margin-bottom: 40px;
+}
+.menu-section-header {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 10px;
+}
+.food-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.food-item-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border: 1px solid var(--border-color);
+  transition: box-shadow 0.2s;
+}
+.food-item-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+.food-item-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.food-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.food-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.food-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  max-width: 650px;
+}
+.food-img-container {
+  position: relative;
+  width: 140px;
+  height: 110px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.food-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.food-add-btn-wrapper {
+  position: absolute;
+  bottom: 6px;
+}
+.btn-add-food {
+  background: white;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 1.5px solid var(--primary);
+  padding: 6px 20px;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  transition: all 0.2s;
+}
+.btn-add-food:hover {
+  background: var(--primary);
+  color: white;
+}
+.stepper-btn-group {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.stepper-btn {
+  padding: 4px 10px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.stepper-btn:hover {
+  background: var(--primary-light);
+}
+.stepper-count {
+  padding: 4px 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}

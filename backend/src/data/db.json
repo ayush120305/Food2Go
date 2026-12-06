@@ -1,0 +1,38 @@
+{
+  "addresses": [
+    {
+      "id": "addr_1",
+      "title": "Hostel / College",
+      "type": "Other",
+      "flat": "Room 304, Block B",
+      "street": "Knowledge Park III",
+      "area": "Knowledge Park III",
+      "city": "Greater Noida",
+      "pincode": "201310",
+      "isDefault": true
+    },
+    {
+      "id": "addr_2",
+      "title": "Home",
+      "type": "Home",
+      "flat": "House #142",
+      "street": "Commercial Belt Road",
+      "area": "Alpha 1",
+      "city": "Greater Noida",
+      "pincode": "201308",
+      "isDefault": false
+    },
+    {
+      "id": "addr_3",
+      "title": "Office",
+      "type": "Work",
+      "flat": "Suite 402, Regus Towers",
+      "street": "Outer Circle",
+      "area": "Connaught Place",
+      "city": "Delhi",
+      "pincode": "110001",
+      "isDefault": false
+    }
+  ],
+  "orders": []
+}

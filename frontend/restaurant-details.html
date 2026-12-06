@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Menu Details | Food2Go</title>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="images/icons/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+
+</head>
+<body>
+  
+  <header class="site-header">
+    <div class="container header-inner">
+      <div style="display: flex; align-items: center; gap: 24px;">
+        <a href="index.html" class="brand-wrapper">
+          <img src="images/icons/logo.svg" alt="Food2Go" class="brand-logo" />
+          <span>Food<span class="brand-highlight">2Go</span></span>
+        </a>
+        <div class="nav-address-box" onclick="AddressManager.openAddressModal()" title="Change Delivery Address">
+          <img src="images/icons/location.svg" alt="Pin" class="address-pin-icon" />
+          <div class="address-text-group">
+            <span id="navCurrentArea" class="addr-area">Knowledge Park III</span>
+            <span id="navCurrentCity" class="addr-city">Greater Noida</span>
+          </div>
+          <span class="addr-dropdown-arrow">&#9660;</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="restaurants.html" class="nav-link"><span>&#127869;</span><span>Restaurants</span></a>
+        <a href="offers.html" class="nav-link"><span>&#127991;</span><span>Offers</span></a>
+        <a href="cart.html" class="nav-link">
+          <img src="images/icons/cart.svg" alt="Cart" style="width: 18px; height: 18px;" />
+          <span>Cart</span>
+          <span id="navCartCount" class="nav-cart-badge" style="display: none;">0</span>
+        </a>
+        <a href="profile.html" id="navAccountLink" class="nav-link"><span>&#128100;</span><span>Account</span></a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main class="container" style="padding-top: 30px; padding-bottom: 80px;">
+    <div id="restHeaderCard" style="background: white; border-radius: var(--radius-lg); padding: 28px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); margin-bottom: 30px;"></div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
+      <h3 style="font-size: 1.4rem; font-weight: 800;">Recommended Delicacies</h3>
+      <button id="vegMenuFilter" onclick="toggleMenuVeg()" class="btn btn-outline" style="padding: 6px 16px; font-size: 0.88rem;">&#128994; Pure Veg Only</button>
+    </div>
+
+    <div id="menuContainer"></div>
+  </main>
+
+  <div id="bottomCartPill" class="bottom-cart-pill">
+    <div>
+      <div style="font-weight: 800;"><span class="pill-count">0 items</span> added</div>
+      <div style="font-size: 0.85rem; opacity: 0.9;">Total: <span class="pill-total">&#8377;0</span></div>
+    </div>
+    <a href="cart.html" style="background: white; color: var(--primary); padding: 8px 20px; border-radius: var(--radius-md); font-weight: 700;">VIEW CART &#128722;</a>
+  </div>
+
+  
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-wrapper" style="margin-bottom: 14px; color: white;">
+            <img src="images/icons/logo.svg" alt="Food2Go" class="brand-logo" />
+            <span>Food<span class="brand-highlight">2Go</span></span>
+          </div>
+          <p style="font-size: 0.9rem; line-height: 1.6; max-width: 320px; color: #a1a4b2;">
+            Food2Go Technologies Pvt. Ltd. Reliable food ordering platform delivering authentic meals with live tracking across Delhi & Greater Noida.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="restaurants.html">About Us</a></li>
+            <li><a href="restaurants.html">Kitchen Partners</a></li>
+            <li><a href="offers.html">Careers</a></li>
+            <li><a href="offers.html">Food2Go Express</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Service Areas</h4>
+          <ul>
+            <li><a href="javascript:void(0)" onclick="AddressManager.openAddressModal()">Knowledge Park III, Greater Noida</a></li>
+            <li><a href="javascript:void(0)" onclick="AddressManager.openAddressModal()">Pari Chowk, Greater Noida</a></li>
+            <li><a href="javascript:void(0)" onclick="AddressManager.openAddressModal()">Connaught Place, Central Delhi</a></li>
+            <li><a href="javascript:void(0)" onclick="AddressManager.openAddressModal()">Hauz Khas, South Delhi</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact & Legal</h4>
+          <p style="font-size: 0.88rem; margin-bottom: 8px; color: #a1a4b2;">support@food2go.in</p>
+          <p style="font-size: 0.88rem; margin-bottom: 12px; color: #a1a4b2;">Toll Free: 1800-240-FOOD</p>
+          <p style="font-size: 0.78rem; color: #76798a;">Terms & Conditions &bull; Privacy Policy &bull; Security</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Food2Go Technologies Pvt. Ltd. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="js/data.js"></script>
+  <script src="js/address.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let currentRestaurant = null;
+    let vegOnlyMenu = false;
+
+    function renderRestaurantDetails() {
+      const restId = getUrlParam("id") || 1;
+      currentRestaurant = RESTAURANTS.find(r => r.id === Number(restId)) || RESTAURANTS[0];
+
+      const header = document.getElementById("restHeaderCard");
+      header.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap;">
+          <div>
+            <span class="rest-city-pill" style="position: static; display: inline-block; margin-bottom: 8px;">&#128205; ${currentRestaurant.area}, ${currentRestaurant.city}</span>
+            <h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 6px;">${currentRestaurant.name}</h1>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 8px;">${currentRestaurant.cuisine.join(', ')}</p>
+            <p style="color: var(--text-light); font-size: 0.85rem;">${currentRestaurant.address}</p>
+          </div>
+          <div style="text-align: right;">
+            <div class="rating-pill" style="font-size: 1rem; padding: 6px 12px;">&#9733; ${currentRestaurant.rating.toFixed(1)}</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">${currentRestaurant.ratingCount}+ ratings</div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 20px; padding-top: 16px; margin-top: 16px; border-top: 1px dashed var(--border-color); font-weight: 700; color: var(--text-muted); font-size: 0.92rem;">
+          <div>&#9203; ${currentRestaurant.deliveryTime}</div>
+          <div>&bull;</div>
+          <div>&#8377;${currentRestaurant.costForTwo} for two</div>
+          <div>&bull;</div>
+          <div>&#128205; ${currentRestaurant.distanceKm} km away</div>
+        </div>
+      `;
+
+      renderMenu();
+    }
+
+    function toggleMenuVeg() {
+      vegOnlyMenu = !vegOnlyMenu;
+      const btn = document.getElementById("vegMenuFilter");
+      btn.style.background = vegOnlyMenu ? "var(--success)" : "white";
+      btn.style.color = vegOnlyMenu ? "white" : "var(--primary)";
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("menuContainer");
+      if (!currentRestaurant) return;
+      let menu = currentRestaurant.menu || [];
+      if (vegOnlyMenu) menu = menu.filter(m => m.isVeg);
+
+      const cart = CartEngine.getCart();
+
+      container.innerHTML = menu.map(food => {
+        const inCart = cart.items.find(i => i.id === food.id);
+        return `
+          <div class="food-card-row">
+            <div class="food-details">
+              <div>
+                <img src="${food.isVeg ? 'images/icons/veg.svg' : 'images/icons/non-veg.svg'}" alt="tag" style="width: 16px; height: 16px;" />
+              </div>
+              <h4 style="font-size: 1.15rem; font-weight: 700;">${food.name}</h4>
+              <div style="font-size: 1rem; font-weight: 800; color: var(--text-main);">&#8377;${food.price}</div>
+              <p style="color: var(--text-muted); font-size: 0.88rem; max-width: 680px; line-height: 1.4;">${food.description}</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; position: relative;">
+              <div class="food-img-box">
+                <img src="${food.image}" alt="${food.name}" />
+              </div>
+              <div class="food-add-wrap">
+                ${inCart ? `
+                  <div style="display: flex; align-items: center; background: white; border: 1.5px solid var(--primary); border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow-sm);">
+                    <button onclick="CartEngine.updateQuantity(${food.id}, -1); renderMenu();" style="padding: 4px 10px; font-weight: 800; color: var(--primary);">&minus;</button>
+                    <span style="padding: 4px 8px; font-weight: 700; font-size: 0.9rem;">${inCart.quantity}</span>
+                    <button onclick="CartEngine.updateQuantity(${food.id}, 1); renderMenu();" style="padding: 4px 10px; font-weight: 800; color: var(--primary);">&#43;</button>
+                  </div>
+                ` : `
+                  <button onclick="CartEngine.addToCart(${food.id}, ${currentRestaurant.id}); renderMenu();" class="btn-add-food">ADD +</button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderRestaurantDetails();
+      window.addEventListener("cartUpdated", renderMenu);
+    });
+  </script>
+</body>
+</html>
