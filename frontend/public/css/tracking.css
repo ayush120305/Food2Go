@@ -1,0 +1,116 @@
+﻿@charset "UTF-8";
+.tracking-wrapper {
+  max-width: 900px;
+  margin: 36px auto 60px;
+  padding: 0 20px;
+}
+
+.tracking-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  margin-bottom: 24px;
+}
+
+.tracking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+
+/* Stepper */
+.stepper-container {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin: 32px 0 40px;
+}
+.stepper-container::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  right: 40px;
+  height: 4px;
+  background: var(--border-color);
+  z-index: 0;
+}
+.stepper-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+.step-dot {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-full);
+  background: white;
+  border: 3px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+}
+.stepper-step.active .step-dot {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+}
+.step-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.stepper-step.active .step-title {
+  color: var(--text-main);
+}
+
+/* Animated Vector Route Map */
+.vector-map-frame {
+  position: relative;
+  height: 380px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #f1f5f9;
+  border: 1.5px solid var(--border-color);
+}
+.vector-map-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rider-overlay-card {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--border-color);
+}
+.rider-avatar {
+  font-size: 2rem;
+}
+.rider-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.rider-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
